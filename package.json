@@ -1,0 +1,17 @@
+{
+  "name": "cra-tool",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "db": "docker compose up -d --wait",
+    "dev": "npm run db && concurrently -k -n server,client -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "check": "npm run check -w server && npm run check -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
