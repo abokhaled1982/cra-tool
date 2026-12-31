@@ -1,0 +1,632 @@
+[
+ {
+  "phase": "Trainings",
+  "title": "Complete the secure product development trainings",
+  "condition": "MUST",
+  "added": false,
+  "text": "Please ensure that everyone involved in the development of the product has completed the mandatory secure product development trainings.",
+  "reference": "IEC 62443-4-1 SM-4 (Security Expertise)",
+  "evidence": "Teilnahmenachweise je Person"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Determine if the products are affected by the CRA",
+  "condition": "MUST",
+  "added": false,
+  "text": "Determine whether the products falls within the scope of the Cyber Resilience Act (CRA). YES, if the product is a software or has any communication interface (not just high/low or analog).",
+  "reference": "CRA Art. 2, Art. 3 Nr. 1",
+  "evidence": "Begründete Einstufung mit Annahmen"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Document the intended purpose and foreseeable risk",
+  "condition": "MUST",
+  "added": false,
+  "text": "Document the product's intended purpose, including the environment in which the product is intended to be used, and identify known and foreseeable risks related to the intended use, to reasonably foreseeable …",
+  "reference": "CRA Art. 13 Abs. 2–3; Anhang VII Nr. 1 und 3",
+  "evidence": "Dokument mit Version; Annahmen zur Einsatzumgebung"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Contact your security champion",
+  "condition": "MUST",
+  "added": false,
+  "text": "Contact the security champion responsible for your project area to discuss communication channels, tasks and next steps.",
+  "reference": "Intern (SPDLC)",
+  "evidence": "Benannter Security Champion im Kopf der Checkliste"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Initial security risk assessment",
+  "condition": "MUST",
+  "added": false,
+  "text": "Conduct an initial security risk assessment for your product together with the Application Security team.",
+  "reference": "CRA Art. 13 Abs. 2–3; Anhang VII Nr. 3",
+  "evidence": "Risikobewertung mit Version und Freigabe"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Add the security items to the specification book",
+  "condition": "MUST",
+  "added": false,
+  "text": "After the initial security risk assessment, add the relevant security items to the specification book.",
+  "reference": "CRA Anhang I Teil I",
+  "evidence": "Anforderungen im Lastenheft, verknüpft mit Risiken"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Define support period",
+  "condition": "MUST",
+  "added": false,
+  "text": "Define the length of the support period for the product and document it in the specification book.",
+  "reference": "CRA Art. 13 Abs. 8; Anhang VII Nr. 4",
+  "evidence": "Festgelegter Zeitraum mit Begründung"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Platforms only: Provide platform component SBOM",
+  "condition": "Platforms",
+  "added": false,
+  "text": "Provide the Software Bill of Materials (SBOM) for the platform components.",
+  "reference": "CRA Anhang I Teil II Nr. 1",
+  "evidence": "SBOM-Version"
+ },
+ {
+  "phase": "Requirements",
+  "title": "CRA-Produktklasse bestimmen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Einstufen als Standardprodukt, wichtiges Produkt Klasse I/II oder kritisches Produkt. Füllt das heute leere Feld „Device Class“.",
+  "reference": "CRA Art. 7, Art. 8; Anhang III, IV",
+  "evidence": "Begründete Einstufung mit Annahmen und Freigabe"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Konformitätsbewertungsverfahren und Zertifizierungsbedarf festlegen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Aus der Produktklasse folgt das Verfahren: interne Kontrolle (Modul A), EU-Baumusterprüfung (Modul B + C), umfassende Qualitätssicherung (Modul H) oder europäische Zertifizierung.",
+  "reference": "CRA Art. 32",
+  "evidence": "Entscheidung mit Begründung"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Ziel-Sicherheitsstufe (SL-C) festlegen und begründen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Viele Punkte dieser Checkliste hängen an „SL-C 2 & higher“. Die Stufe selbst wird aber nirgends festgelegt. Festlegen, begründen und die tragenden Annahmen notieren.",
+  "reference": "IEC 62443-3-3 / -4-2 (SL-Konzept); interner SPDLC",
+  "evidence": "Festgelegte Stufe mit Begründung und Annahmen"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Eigenen Anspruch definieren: Normen wählen und CRA-Anforderungen abbilden",
+  "condition": "MUST",
+  "added": true,
+  "text": "Gesetze sind keine Anforderungen. Festlegen, welche Normen gelten (z. B.",
+  "reference": "CRA Art. 27; Anhang I; Anhang VII Nr. 5",
+  "evidence": "Zuordnungstabelle Anhang I → Produktanforderung / Normklausel"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Annahmen dokumentieren",
+  "condition": "MUST",
+  "added": true,
+  "text": "Alle Annahmen festhalten, auf denen Einstufung und Ausschlüsse beruhen, z. B. „nur lokale Schnittstelle“ oder „Betrieb in geschütztem Netzsegment“.",
+  "reference": "CRA Art. 13 Abs. 3; Anhang VII Nr. 3",
+  "evidence": "Annahmenliste mit Verknüpfung zu den betroffenen Punkten"
+ },
+ {
+  "phase": "Requirements",
+  "title": "Verantwortliche benennen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Das Feld „Responsible“ ist leer. Verantwortliche für Produkt, Security und Schwachstellenbearbeitung (PSIRT) benennen.",
+  "reference": "CRA Art. 13 (Herstellerpflichten)",
+  "evidence": "Namen und Vertretung im Kopf der Checkliste"
+ },
+ {
+  "phase": "Design",
+  "title": "Document the product and security architecture",
+  "condition": "MUST",
+  "added": false,
+  "text": "Document the product and security architecture, including the overall design, components, and their interactions.",
+  "reference": "CRA Anhang VII Nr. 2",
+  "evidence": "Architekturmodell oder -dokument mit Version"
+ },
+ {
+  "phase": "Design",
+  "title": "Threat modelling",
+  "condition": "SL-C 2 & higher",
+  "added": false,
+  "text": "Conduct threat modellings with the Application Security team to identify security gaps or vulnerabilities in your design and/or implementation.",
+  "reference": "CRA Art. 13 Abs. 2; IEC 62443-4-1 SR-2",
+  "evidence": "Threat Model mit Version"
+ },
+ {
+  "phase": "Design",
+  "title": "Document (hardware) design and design decisions",
+  "condition": "MUST",
+  "added": false,
+  "text": "Apply the secure design principles. Create comprehensive documentation of the security design and the rationale for security-related design decisions.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (j, k); IEC 62443-4-1 SD",
+  "evidence": "Designentscheidungen mit Begründung"
+ },
+ {
+  "phase": "Design",
+  "title": "Stacks from an external manufacturer (with a contract between Balluff and the manufacturer)",
+  "condition": "MUST",
+  "added": false,
+  "text": "If your product incorporates software stacks, SDKs, or components from external manufacturers, verify their CRA compliance status and request documentation about their security practices.",
+  "reference": "CRA Art. 13 Abs. 5",
+  "evidence": "Erklärungen/Nachweise der Lieferanten"
+ },
+ {
+  "phase": "Design",
+  "title": "Select programming language, frameworks and third-party/ foss components",
+  "condition": "MUST",
+  "added": false,
+  "text": "Select the programming language(s), frameworks and third-party/ FOSS components to be used, taking their security, maintenance status and license into account.",
+  "reference": "CRA Art. 13 Abs. 5",
+  "evidence": "Auswahlentscheidung mit Kriterien"
+ },
+ {
+  "phase": "Design",
+  "title": "Security requirements review",
+  "condition": "MUST",
+  "added": false,
+  "text": "Review and validate all defined security requirements to ensure they are complete and testable.",
+  "reference": "IEC 62443-4-1 SR-5",
+  "evidence": "Review-Protokoll"
+ },
+ {
+  "phase": "Design",
+  "title": "Secure design review",
+  "condition": "MUST",
+  "added": false,
+  "text": "Conduct a security review of the product design to ensure compliance with security requirements and the secure design principles.",
+  "reference": "IEC 62443-4-1 SD",
+  "evidence": "Review-Protokoll"
+ },
+ {
+  "phase": "Design",
+  "title": "Anforderungen auf Architektur-Elemente abbilden",
+  "condition": "MUST",
+  "added": true,
+  "text": "Jede Sicherheitsanforderung mit den Komponenten, Schnittstellen und Datenflüssen verknüpfen, die sie umsetzen.",
+  "reference": "CRA Anhang VII Nr. 2",
+  "evidence": "Verknüpfungen Anforderung ↔ Architektur-Element"
+ },
+ {
+  "phase": "Design",
+  "title": "Alle Punkte aus Anhang I Teil I im Design adressieren",
+  "condition": "MUST",
+  "added": true,
+  "text": "Für jeden Punkt a–m (z. B. Zugriffsschutz, Vertraulichkeit, Integrität, Datenminimierung, Verfügbarkeit, Angriffsfläche, Protokollierung sicherheitsrelevanter Ereignisse, sichere Löschung von Daten) …",
+  "reference": "CRA Anhang I Teil I Nr. 2 (a–m)",
+  "evidence": "Tabelle je Punkt: Umsetzung oder begründeter Ausschluss"
+ },
+ {
+  "phase": "Design",
+  "title": "Sichere Standardkonfiguration und Rücksetzung vorsehen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Auslieferung mit sicherer Standardkonfiguration (Secure by Default), inklusive Möglichkeit zur Rücksetzung in den Originalzustand.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (b)",
+  "evidence": "Konfigurationsbeschreibung und Test"
+ },
+ {
+  "phase": "Design",
+  "title": "Update-Mechanismus entwerfen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Sichere Verteilung von Sicherheitsupdates planen, automatische Updates standardmäßig aktiv mit Abschaltmöglichkeit, wo sinnvoll getrennt von Funktionsupdates.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (c); Teil II Nr. 7–8",
+  "evidence": "Designbeschreibung des Update-Wegs"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Store the code in Azure DevOps repositories",
+  "condition": "MUST",
+  "added": false,
+  "text": "Migrate or ensure your product's source code is stored in Azure DevOps repositories.",
+  "reference": "IEC 62443-4-1 SM-7",
+  "evidence": "Repository-Link"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Protect main branch and set up templates for code reviews during pull requests",
+  "condition": "MUST",
+  "added": false,
+  "text": "Protect the main branch with branch policies and set up pull request templates to support consistent code reviews.",
+  "reference": "IEC 62443-4-1 SM-7, SI-1",
+  "evidence": "Branch-Policy-Export"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Integrate Azure DevOps Build Pipeline",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement an Azure DevOps CI/CD pipeline to automate software builds and releases.",
+  "reference": "IEC 62443-4-1 SM-7",
+  "evidence": "Pipeline-Definition"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Set up secret detection",
+  "condition": "MUST",
+  "added": false,
+  "text": "Set up automated secret detection to prevent credentials, keys and other secrets from being committed to the code repository.",
+  "reference": "IEC 62443-4-1 SM-7, SM-8",
+  "evidence": "Pipeline-Schritt und letzter Lauf"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Follow coding guidelines",
+  "condition": "MUST",
+  "added": false,
+  "text": "Follow the available company coding guidelines and mark the ones you are not using by striking them or removing them.",
+  "reference": "IEC 62443-4-1 SI-2",
+  "evidence": "Gewählte Richtlinien je Sprache"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Check existing code for compliance with the security coding guidelines",
+  "condition": "MUST",
+  "added": false,
+  "text": "Perform a review of your existing codebase to identify deviations from the security coding guidelines through manual code reviews or automated static analysis tools.",
+  "reference": "IEC 62443-4-1 SI-1, SI-2",
+  "evidence": "Analysebericht"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Mirror/fork any third-party components",
+  "condition": "MUST",
+  "added": false,
+  "text": "Create mirrors of all third-party open-source components from external GitHub repositories into the company's GitHub account.",
+  "reference": "CRA Art. 13 Abs. 5",
+  "evidence": "Liste der Spiegel-Repositories"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Create security relevant parts of user and technical documentation",
+  "condition": "MUST",
+  "added": false,
+  "text": "Write comprehensive user documentation and technical documentation including security configuration guides and incident response procedures.",
+  "reference": "CRA Anhang II, Anhang VII; IEC 62443-4-1 SG",
+  "evidence": "Dokumentversion"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Create test plans for verification",
+  "condition": "MUST",
+  "added": false,
+  "text": "Create test plans that define how the product's security requirements and features will be verified.",
+  "reference": "CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV",
+  "evidence": "Testplan, verknüpft mit Anforderungen"
+ },
+ {
+  "phase": "Implementation",
+  "title": "SBOM generation and upload",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement automated systems to generate and maintain Software Bill of Materials (SBOM) throughout the development process.",
+  "reference": "CRA Anhang I Teil II Nr. 1",
+  "evidence": "SBOM je Build"
+ },
+ {
+  "phase": "Implementation",
+  "title": "Configure Dependency-Track for your project",
+  "condition": "MUST",
+  "added": false,
+  "text": "Configure your project in Dependency-Track by setting up alert notifications and assigning responsible persons for vulnerability triaging.",
+  "reference": "CRA Anhang I Teil II Nr. 1–2",
+  "evidence": "Projekt- und Benachrichtigungskonfiguration"
+ },
+ {
+  "phase": "Verification",
+  "title": "Static code analysis",
+  "condition": "MUST",
+  "added": false,
+  "text": "Use at least one static code analysis tool to regularly analyze your code for potential programming errors and security issues.",
+  "reference": "IEC 62443-4-1 SVV-3",
+  "evidence": "SAST-Bericht je Build"
+ },
+ {
+  "phase": "Verification",
+  "title": "Code reviews",
+  "condition": "MUST",
+  "added": false,
+  "text": "Establish systematic security-focused code review processes to ensure secure coding practices and identify potential security issues.",
+  "reference": "IEC 62443-4-1 SI-1",
+  "evidence": "Abgeschlossene Pull Requests mit Review"
+ },
+ {
+  "phase": "Verification",
+  "title": "Basic security features testing",
+  "condition": "MUST",
+  "added": false,
+  "text": "Test the functionality of all security features of the product using unit, integration and system tests. Ensure that you reach an appropriate test coverage.",
+  "reference": "CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV-1",
+  "evidence": "Testbericht und Abdeckung"
+ },
+ {
+  "phase": "Verification",
+  "title": "Abuse case testing",
+  "condition": "SL-C 2 & higher and platforms",
+  "added": false,
+  "text": "Develop and implement testing scenarios that simulate malicious use cases and potential abuse of the product functionality.",
+  "reference": "IEC 62443-4-1 SVV-3",
+  "evidence": "Testbericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "Security requirements testing",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement comprehensive testing to verify that all defined security requirements are properly implemented and functioning as specified.",
+  "reference": "CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV-1",
+  "evidence": "Testbericht je Anforderung"
+ },
+ {
+  "phase": "Verification",
+  "title": "Threat mitigation testing",
+  "condition": "SL-C 2 & higher",
+  "added": false,
+  "text": "Establish testing procedures to verify that identified threats are properly mitigated by implemented security controls.",
+  "reference": "IEC 62443-4-1 SVV-2",
+  "evidence": "Testbericht je Bedrohung"
+ },
+ {
+  "phase": "Verification",
+  "title": "Software composition analysis",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement tools and processes to analyze third-party components for known vulnerabilities and license compliance issues. In most projects, this is already covered by using Dependency-Track.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (a), Teil II Nr. 1; IEC 62443-4-1 SVV-3",
+  "evidence": "SCA-Bericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "Fuzz testing",
+  "condition": "SL-C 2 & higher",
+  "added": false,
+  "text": "Implement fuzzing tools and processes to identify security vulnerabilities through automated input generation and testing.",
+  "reference": "IEC 62443-4-1 SVV-3",
+  "evidence": "Fuzzing-Bericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "Malware scan",
+  "condition": "MUST",
+  "added": false,
+  "text": "Establish automated malware scanning capabilities to detect malicious code in the development environment and final product.",
+  "reference": "Intern (SPDLC); IEC 62443-4-1 SVV-3",
+  "evidence": "Scanbericht des Release-Artefakts"
+ },
+ {
+  "phase": "Verification",
+  "title": "Known vulnerability scanning",
+  "condition": "SL-C 2 & higher",
+  "added": false,
+  "text": "Implement vulnerability scanning tools to identify known security vulnerabilities in the product and its components.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (a); IEC 62443-4-1 SVV-3",
+  "evidence": "Scanbericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "Dynamic application security testing",
+  "condition": "SL-C 2 & higher",
+  "added": false,
+  "text": "Implement DAST tools and processes to test the running application for security vulnerabilities during runtime.",
+  "reference": "IEC 62443-4-1 SVV-3",
+  "evidence": "DAST-Bericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "Penetration test",
+  "condition": "SL-C 3",
+  "added": false,
+  "text": "Conduct professional penetration testing to identify security vulnerabilities through simulated attacks by security experts.",
+  "reference": "IEC 62443-4-1 SVV-4",
+  "evidence": "Pentest-Bericht"
+ },
+ {
+  "phase": "Verification",
+  "title": "User documentation review",
+  "condition": "MUST",
+  "added": false,
+  "text": "Conduct a review to check the user documentation for the security relevant sections.",
+  "reference": "CRA Anhang II",
+  "evidence": "Review-Protokoll"
+ },
+ {
+  "phase": "Verification",
+  "title": "Technical documentation review",
+  "condition": "MUST",
+  "added": false,
+  "text": "Conduct a review to check the technical documentation for the security relevant sections.",
+  "reference": "CRA Anhang VII",
+  "evidence": "Review-Protokoll"
+ },
+ {
+  "phase": "Verification",
+  "title": "Traceability prüfen: jede Anforderung hat einen Nachweis",
+  "condition": "MUST",
+  "added": true,
+  "text": "Prüfen, dass jede geltende Sicherheitsanforderung mit Test, Review oder Scan der aktuellen Version belegt ist und jedes N/A begründet ist.",
+  "reference": "CRA Anhang VII Nr. 6",
+  "evidence": "Traceability-Bericht für die Version"
+ },
+ {
+  "phase": "Release",
+  "title": "Save and upload SBOM of release version",
+  "condition": "MUST",
+  "added": false,
+  "text": "Generate, validate, and securely store the final Software Bill of Materials for the release version of the product.",
+  "reference": "CRA Anhang I Teil II Nr. 1; Anhang VII Nr. 8",
+  "evidence": "Release-SBOM mit Prüfsumme"
+ },
+ {
+  "phase": "Release",
+  "title": "Sign the code",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement code signing processes to ensure authenticity and integrity of the released software using digital signatures.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (f), Teil II Nr. 7",
+  "evidence": "Signatur und Zertifikatskette"
+ },
+ {
+  "phase": "Release",
+  "title": "Release-Gate: keine bekannten ausnutzbaren Schwachstellen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Vor der Freigabe sicherstellen, dass keine bekannten ausnutzbaren Schwachstellen ausgeliefert werden. Offene Befunde mit VEX-Aussage begründen.",
+  "reference": "CRA Anhang I Teil I Nr. 2 (a)",
+  "evidence": "Scan-Ergebnis und VEX-Dokument zur Release-Version"
+ },
+ {
+  "phase": "Release",
+  "title": "Technische Dokumentation zusammenstellen und aufbewahren",
+  "condition": "MUST",
+  "added": true,
+  "text": "Technische Dokumentation nach Anhang VII erstellen und 10 Jahre bzw. für den Support-Zeitraum aufbewahren, je nachdem, was länger ist.",
+  "reference": "CRA Art. 31, Art. 13 Abs. 13; Anhang VII",
+  "evidence": "Audit-Paket der Release-Version"
+ },
+ {
+  "phase": "Release",
+  "title": "Konformitätsbewertung durchführen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Das festgelegte Verfahren durchführen; bei Bedarf mit benannter Stelle.",
+  "reference": "CRA Art. 32",
+  "evidence": "Bewertungsergebnis bzw. Bescheinigung"
+ },
+ {
+  "phase": "Release",
+  "title": "EU-Konformitätserklärung ausstellen und CE-Kennzeichnung anbringen",
+  "condition": "MUST",
+  "added": true,
+  "text": "EU-Konformitätserklärung erstellen und unterzeichnen; CE-Kennzeichnung anbringen.",
+  "reference": "CRA Art. 28, Art. 30; Anhang V",
+  "evidence": "Unterzeichnete Erklärung"
+ },
+ {
+  "phase": "Release",
+  "title": "Nutzerinformationen nach Anhang II bereitstellen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Unter anderem Kontaktstelle für Schwachstellenmeldungen, Fundort der RDP, Ende des Support-Zeitraums, Hinweise zu sicherer Inbetriebnahme, Updates und sicherer Außerbetriebnahme.",
+  "reference": "CRA Art. 13; Anhang II",
+  "evidence": "Veröffentlichte Nutzerinformation mit Version"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Regular risk assessments",
+  "condition": "MUST",
+  "added": false,
+  "text": "Establish a systematic approach for conducting periodic cybersecurity risk assessments throughout the product lifecycle.",
+  "reference": "CRA Art. 13 Abs. 3; Anhang I Teil II Nr. 3",
+  "evidence": "Aktualisierte Risikobewertung"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Continuous monitoring for vulnerabilities",
+  "condition": "MUST",
+  "added": false,
+  "text": "Implement automated systems and processes for ongoing monitoring of security vulnerabilities affecting the product.",
+  "reference": "CRA Anhang I Teil II Nr. 1–2",
+  "evidence": "Monitoring-Konfiguration und Triage-Historie"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Patch development",
+  "condition": "MUST",
+  "added": false,
+  "text": "Establish efficient processes for developing, testing, and deploying security patches and updates throughout the product support period.",
+  "reference": "CRA Anhang I Teil II Nr. 2, 7, 8; Art. 13 Abs. 8–9",
+  "evidence": "Update-Historie je Version"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Responsible Disclosure Policy (CVD) veröffentlichen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Regeln für die koordinierte Offenlegung festlegen und veröffentlichen: Wie wird gemeldet, wie gehen wir damit um, welche Selbstverpflichtung zu Bearbeitung und Updates gilt.",
+  "reference": "CRA Anhang I Teil II Nr. 5",
+  "evidence": "Veröffentlichte Policy mit Version"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Kontaktstelle für Schwachstellenmeldungen einrichten",
+  "condition": "MUST",
+  "added": true,
+  "text": "Erreichbare Kontaktadresse und Meldeweg einrichten, z. B. Formular, Postfach und security.txt.",
+  "reference": "CRA Anhang I Teil II Nr. 6",
+  "evidence": "Erreichbare Adresse, Testmeldung"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Meldeprozess nach Art. 14 einrichten",
+  "condition": "MUST",
+  "added": true,
+  "text": "Aktiv ausgenutzte Schwachstellen und schwere Vorfälle über die zentrale Meldeplattform an CSIRT bzw.",
+  "reference": "CRA Art. 14",
+  "evidence": "Meldeprozess, Zuständigkeiten, Protokoll jeder Meldung"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Betroffene Nutzer informieren",
+  "condition": "MUST",
+  "added": true,
+  "text": "Nutzer über aktiv ausgenutzte Schwachstellen und schwere Vorfälle sowie über Abhilfemaßnahmen informieren.",
+  "reference": "CRA Art. 14 Abs. 8",
+  "evidence": "Versendete Information"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Security Advisories veröffentlichen",
+  "condition": "MUST",
+  "added": true,
+  "text": "Informationen über behobene Schwachstellen veröffentlichen, z. B. als CSAF-Advisory mit VEX.",
+  "reference": "CRA Anhang I Teil II Nr. 4",
+  "evidence": "Veröffentlichtes Advisory"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Sicherheitsupdates kostenlos bereitstellen und verfügbar halten",
+  "condition": "MUST",
+  "added": true,
+  "text": "Sicherheitsupdates ohne Verzögerung und kostenlos verteilen, mit Hinweisen für Nutzer; jedes Update mindestens 10 Jahre bzw. für den restlichen Support-Zeitraum verfügbar halten.",
+  "reference": "CRA Anhang I Teil II Nr. 8; Art. 13 Abs. 9",
+  "evidence": "Update-Archiv und Hinweise"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Schwachstellen in Fremdkomponenten an Maintainer melden",
+  "condition": "MUST",
+  "added": true,
+  "text": "Wird eine Schwachstelle in einer eingebundenen Komponente gefunden, auch Open Source, dies dem Hersteller bzw. Maintainer melden.",
+  "reference": "CRA Art. 13 Abs. 6",
+  "evidence": "Meldung an den Maintainer"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Änderungen bewerten (Change Impact)",
+  "condition": "MUST",
+  "added": true,
+  "text": "Jede Änderung an Produkt, Anforderungen, Architektur, Normen oder Annahmen auf Auswirkungen prüfen, inklusive der Frage, ob eine wesentliche Änderung vorliegt.",
+  "reference": "CRA Art. 3 Nr. 30 (wesentliche Änderung); Art. 13 Abs. 3",
+  "evidence": "Bewertung je Änderung: betroffen / unberührt mit Beleg / nicht entscheidbar"
+ },
+ {
+  "phase": "Operation/Maintenance",
+  "title": "Support-Ende planen und kommunizieren",
+  "condition": "MUST",
+  "added": true,
+  "text": "Rechtzeitig vor Ende des Support-Zeitraums Nutzer informieren und die weitere Verfügbarkeit von Updates sicherstellen.",
+  "reference": "CRA Art. 13 Abs. 19; Anhang II",
+  "evidence": "Kommunikation an Nutzer"
+ }
+]

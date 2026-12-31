@@ -2,6 +2,7 @@ import { checkConnection } from "../../lib/azureDevOps";
 import { listRepositories } from "../../lib/azureRepos";
 import {
   readBuildSignals,
+  readRepositoryDocuments,
   readPullRequestSignals,
   readWorkItemSignals,
   type SignalKind,
@@ -9,11 +10,10 @@ import {
 } from "../../lib/azureSignals";
 import type { AzureSettings } from "../../types";
 import { db } from "./db";
+import { UserError } from "./errors";
 import { decrypt, encrypt } from "./secret";
 
 export const DAYS = 14;
-
-export class UserError extends Error {}
 
 const READERS: Record<
   SignalKind,
@@ -25,7 +25,7 @@ const READERS: Record<
 };
 const KINDS = Object.keys(READERS) as SignalKind[];
 
-type SourceReport = { error?: string; truncated?: boolean };
+export type SourceReport = { error?: string; truncated?: boolean };
 type Report = {
   sources?: Partial<Record<SignalKind, SourceReport>>;
   repositories?: string[];
@@ -57,7 +57,7 @@ export function parseProjectLink(link: string) {
   return null;
 }
 
-async function current() {
+export async function current() {
   const { rows } = await db.query("SELECT * FROM connection");
   return rows[0] as
     | {
@@ -86,40 +86,31 @@ export async function connect(link: string, pat: string) {
        pat_encrypted = $3, last_sync_at = NULL, report = '{}'`,
     [target.organization, check.projectName, encrypt(token)],
   );
-  return sync();
 }
 
 export async function disconnect() {
   await db.query("DELETE FROM connection");
 }
 
-/** Liest alle Quellen. Fällt eine aus, liefern die anderen trotzdem. */
-export async function sync() {
+export async function settings(): Promise<AzureSettings> {
   const c = await current();
   if (!c) throw new UserError("Es ist noch kein Projekt verbunden.");
-  let personalAccessToken: string;
   try {
-    personalAccessToken = decrypt(c.pat_encrypted);
+    return { organization: c.organization, project: c.project, personalAccessToken: decrypt(c.pat_encrypted) };
   } catch {
-    throw new UserError(
-      "Der gespeicherte PAT ist nicht mehr lesbar. Bitte trennen und neu verbinden.",
-    );
+    throw new UserError("Der gespeicherte PAT ist nicht mehr lesbar. Bitte trennen und neu verbinden.");
   }
-  const settings: AzureSettings = {
-    organization: c.organization,
-    project: c.project,
-    personalAccessToken,
-  };
+}
+
+/** Liest alle Quellen. Fällt eine aus, liefern die anderen trotzdem. Mit `documents` auch die Markdown-Dateien. */
+export async function sync(c: AzureSettings, documents: boolean): Promise<number> {
   const sources: Report["sources"] = {};
   let added = 0;
   const [repositories] = await Promise.all([
-    listRepositories(settings).then(
-      (list) => list.map((r) => r.name),
-      () => [] as string[],
-    ),
+    listRepositories(c).catch(() => null),
     ...KINDS.map(async (kind) => {
       try {
-        const page = await READERS[kind](settings, DAYS);
+        const page = await READERS[kind](c, DAYS);
         for (const s of page.signals) {
           const { rowCount } = await db.query(
             `INSERT INTO signal (organization, project, kind, external_id, version,
@@ -136,12 +127,26 @@ export async function sync() {
       }
     }),
   ]);
+  if (documents && repositories) {
+    try {
+      const docs = await readRepositoryDocuments(c, repositories);
+      const origins = docs.map((d) => `repo:${d.repository}${d.path}`);
+      for (const [i, d] of docs.entries())
+        await db.query(
+          `INSERT INTO document (organization, project, origin, title, url, text) VALUES ($1,$2,$3,$4,$5,$6)
+           ON CONFLICT (organization, project, origin) DO UPDATE SET text = $6, updated_at = now() WHERE document.text <> $6`,
+          [c.organization, c.project, origins[i], `${d.repository}${d.path}`, d.url, d.text]);
+      await db.query("DELETE FROM document WHERE organization = $1 AND project = $2 AND origin LIKE 'repo:%' AND NOT origin = ANY($3)", [c.organization, c.project, origins]);
+    } catch (e) {
+      console.error("Dokumente:", (e as Error).message);
+    }
+  }
   await db.query(
     `UPDATE connection SET last_sync_at = now(), report = $3
      WHERE organization = $1 AND project = $2`,
-    [c.organization, c.project, JSON.stringify({ sources, repositories })],
+    [c.organization, c.project, JSON.stringify({ sources, repositories: repositories?.map((r) => r.name) ?? [] })],
   );
-  return { ...(await overview()), added };
+  return added;
 }
 
 export async function overview() {
@@ -149,7 +154,7 @@ export async function overview() {
   if (!c) return { connection: null, days: DAYS, repositories: [], sources: [] };
   const { rows } = await db.query(
     `SELECT kind, count(*)::int AS count FROM signal
-     WHERE organization = $1 AND project = $2
+     WHERE organization = $1 AND project = $2 AND kind <> 'library'
        AND ${recent("$3")} GROUP BY kind`,
     [c.organization, c.project, DAYS],
   );
@@ -177,7 +182,7 @@ export async function signals(kind?: string) {
     `SELECT id::int, kind, external_id AS "externalId", version, title, detail,
        actor, url, occurred_at AS "occurredAt"
      FROM signal
-     WHERE organization = $1 AND project = $2 AND ($3::text IS NULL OR kind = $3)
+     WHERE organization = $1 AND project = $2 AND kind <> 'library' AND ($3::text IS NULL OR kind = $3)
        AND ${recent("$4")}
      ORDER BY occurred_at DESC, id DESC LIMIT 200`,
     [c.organization, c.project, kind ?? null, DAYS],

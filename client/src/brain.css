@@ -1,0 +1,23 @@
+/* Brain und Seitenleiste, wörtlich aus dem Mockup. */
+.kbm{display:flex;flex-direction:column;min-height:0}
+.gb{flex:1;min-height:0;width:100%;margin-top:.4em}
+.gb .gl{fill:#EBF1F4;cursor:pointer}.gb .gl:hover,.gb .gl.on{fill:#DFE8ED}
+.gb .ge{fill:none;stroke:#AEBAC6;stroke-width:1;opacity:.75}
+.gb .ge.h{stroke:var(--red);stroke-width:2.2;opacity:1}
+.gb .gn{cursor:pointer;outline:0}
+.gb .o{fill:#66727F}.gb .hub .o{fill:var(--ink)}.gb .red .o{fill:var(--red)}.gb .blue .o{fill:var(--blue)}
+.gb .hit{fill:transparent}
+.gb .gn:hover .o,.gb .gn:focus-visible .o,.gb .sel .o{stroke:var(--ink);stroke-width:3}
+.gb text{font-size:15px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.gb .lt{font-size:19px;cursor:pointer;pointer-events:auto;outline:0}.gb .lt tspan+tspan{font-size:15px;font-weight:400;fill:var(--ink-3)}
+.gb .lt:hover,.gb .lt:focus-visible{text-decoration:underline}
+.gb.dim .gn:not(.on),.gb.dim .ge:not(.on){opacity:.14}
+.gb.dim .ge.on{stroke:var(--ink);stroke-width:1.6;opacity:1}.gb.dim .ge.h.on{stroke:var(--red)}
+.kbp{min-height:0;overflow:auto;padding:1.1em 1.3em 1.4em;border-radius:1.1em;background:#F2F6F8;font-size:.95em;line-height:1.35}
+.kbp h3{margin:.1em 0 .2em;font-size:1.35em;line-height:1.2;font-weight:680}
+.kbp h4{margin:1.2em 0 .35em;font-size:.9em;font-weight:650;color:var(--ink-3)}
+.kbp .ty{color:var(--ink-3);font-size:.92em}
+.kbp li button{display:block;width:calc(100% + 1em);margin-left:-.5em;padding:.3em .5em;border-radius:.5em}
+.kbp li button:hover{background:#E1E9EE}
+.kbp small{display:block;font-size:.9em;color:var(--ink-3)}
+.gr>li+li{margin-top:.55em}.gr>li>span{font-size:.9em;color:var(--ink-3)}

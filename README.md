@@ -15,12 +15,19 @@ Danach http://127.0.0.1:5173 öffnen. `npm run dev` startet Datenbank, Server un
 
 ## Stand des POC
 
-| Block | Stand |
+| Block | Was er tut |
 |---|---|
-| Werkzeuge (Azure DevOps, nur lesend) | fertig zum Testen |
-| Triage | folgt |
-| Bewertungs-Engine | folgt |
-| Knowledge Base (RAG) | folgt |
+| Werkzeuge | Liest Azure DevOps jede Minute, nur lesend: Work Items, Pull Requests, Builds, Markdown-Dateien |
+| Triage | Feste Regeln über den neuen Text und jede neue Codezeile: endet hier, weiter zur Engine, Eilweg |
+| Bewertungs-Engine | Prüft Annahmen, Sicherheitsstufe und jede Pflicht einzeln, „unberührt“ nur mit Beleg |
+| Generic Library | codebeamer-Export und SPDLC-Checkliste als feste Stände mit Prüfsumme |
+| Knowledge Base | Graph und hybride Suche in PostgreSQL, Antworten nur mit Quelle |
+| Du und dein Team | Produktfragen, offene Entscheidungen und ihr Verlauf |
+| Nachweise | folgt nach dem POC |
+
+Themen und Suchwörter der Triage stehen in `server/src/topics.ts`, die Bewertungsregeln in `server/src/engine.ts`. Beides ist ein Vorschlag und fachlich zu bestätigen.
+
+Das Suchmodell (ca. 120 MB) wird beim ersten Start einmal geladen und läuft danach lokal. Ein Sprachmodell für ausformulierte Antworten ist optional, siehe `server/.env.example`.
 
 ## Aufbau
 

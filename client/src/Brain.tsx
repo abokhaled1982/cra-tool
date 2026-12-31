@@ -1,14 +1,14 @@
 type Point = [number, number];
 
 /** Form und Punkte wie im Mockup. Reine Darstellung, noch keine Daten. */
-const LOBE: Point[][] = [[[140,300],[132,245],[150,185],[192,132],[252,96],[318,76],[378,72],[388,120],[374,172],[366,222],[352,262],[300,290],[244,318],[190,338],[152,330]],
+export const LOBE: Point[][] = [[[140,300],[132,245],[150,185],[192,132],[252,96],[318,76],[378,72],[388,120],[374,172],[366,222],[352,262],[300,290],[244,318],[190,338],[152,330]],
   [[400,71],[462,70],[530,82],[590,108],[636,146],[624,190],[600,232],[590,262],[530,262],[470,258],[410,264],[372,266],[381,222],[390,172],[404,120]],
   [[652,160],[690,202],[714,252],[724,306],[714,352],[690,386],[650,380],[622,344],[604,302],[606,262],[620,226],[640,190]],
   [[214,352],[262,324],[318,298],[372,282],[440,274],[510,274],[586,278],[602,320],[624,362],[612,392],[560,418],[490,436],[420,444],[350,440],[286,424],[236,396]],
   [[508,452],[566,434],[624,410],[680,404],[706,424],[704,464],[672,500],[622,518],[568,512],[526,488]]];
-const STEM: Point[] = [[448,458],[494,450],[512,494],[530,548],[540,604],[503,606],[484,556],[466,506]];
+export const STEM: Point[] = [[448,458],[494,450],[512,494],[530,548],[540,604],[503,606],[484,556],[466,506]];
 
-function random(seed: number) {
+export function random(seed: number) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -18,7 +18,7 @@ function random(seed: number) {
   };
 }
 
-function spline(p: Point[], steps = 8): Point[] {
+export function spline(p: Point[], steps = 8): Point[] {
   const out: Point[] = [], n = p.length;
   for (let i = 0; i < n; i++) {
     const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], d = p[(i + 2) % n];
@@ -33,10 +33,10 @@ function spline(p: Point[], steps = 8): Point[] {
   return out;
 }
 
-const outline = (p: Point[]) =>
+export const outline = (p: Point[]) =>
   `M${spline(p).map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L")}Z`;
 
-function inside(x: number, y: number, P: Point[]) {
+export function inside(x: number, y: number, P: Point[]) {
   let c = false;
   for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
     const [a, b] = P[i], [d, e] = P[j];

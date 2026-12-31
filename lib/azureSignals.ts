@@ -3,6 +3,9 @@ import type { AzureSettings } from "../types";
 /** Liest nur. Jede Quelle liefert ihre Änderungen in derselben Form: als Signal. */
 export type SignalKind = "workitem" | "pullrequest" | "build";
 
+export type ChangedFile = { path: string; added: string[] };
+export type RepoDocument = { path: string; repository: string; url: string; text: string };
+
 export type Signal = {
   kind: SignalKind;
   externalId: string;
@@ -24,17 +27,17 @@ const PAGE_LIMIT = 100;
 const webBase = (s: AzureSettings) =>
   `https://dev.azure.com/${encodeURIComponent(s.organization)}/${encodeURIComponent(s.project)}`;
 
-async function call(
+async function request(
   settings: AzureSettings,
   path: string,
   scope: string,
   body?: unknown,
-): Promise<any> {
+): Promise<Response> {
   const response = await fetch(`${webBase(settings)}/_apis/${path}`, {
     method: body ? "POST" : "GET",
     headers: {
       Authorization: `Basic ${btoa(`:${settings.personalAccessToken}`)}`,
-      Accept: "application/json",
+      Accept: path.includes("$format=text") ? "text/plain" : "application/json",
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -45,8 +48,11 @@ async function call(
     throw new Error(`Kein Zugriff. Dem PAT fehlt vermutlich „${scope}“.`);
   if (!response.ok)
     throw new Error(`Azure DevOps antwortete mit ${response.status}.`);
-  return response.json();
+  return response;
 }
+
+const call = async (...args: Parameters<typeof request>): Promise<any> =>
+  (await request(...args)).json();
 
 export async function readWorkItemSignals(
   settings: AzureSettings,
@@ -142,4 +148,77 @@ export async function readBuildSignals(
       raw: b,
     })),
   };
+}
+
+const TEXT_FILE =
+  /(\.(c|cc|cpp|h|hpp|cs|java|kt|py|js|jsx|ts|tsx|go|rs|rb|php|swift|sql|sh|ps1|ya?ml|json|toml|xml|ini|cfg|conf|properties|gradle|tf|bicep|proto|html|css|md|txt|csproj|sln|cmake|lock|mod|sum)|dockerfile|makefile)$/i;
+const MAX_FILES = 40;
+const MAX_BLOB = 300_000;
+
+/** Neue Zeilen je geänderter Datei im letzten Stand eines Pull Requests. */
+export async function readPullRequestChanges(
+  settings: AzureSettings,
+  repositoryId: string,
+  pullRequestId: string,
+): Promise<{ files: ChangedFile[]; truncated: boolean }> {
+  const scope = "Code (Read)";
+  const base = `git/repositories/${repositoryId}`;
+  const iterations = await call(settings, `${base}/pullRequests/${pullRequestId}/iterations?api-version=7.1`, scope);
+  const last = (iterations.value ?? []).at(-1)?.id;
+  if (!last) return { files: [], truncated: false };
+  const data = await call(
+    settings,
+    `${base}/pullRequests/${pullRequestId}/iterations/${last}/changes?$top=500&api-version=7.1`,
+    scope,
+  );
+  const entries = ((data.changeEntries ?? []) as any[]).filter(
+    (e) => e.item?.path && !e.item.isFolder && !String(e.changeType).includes("delete"),
+  );
+  const blob = async (id?: string) => {
+    if (!id || /^0+$/.test(id)) return "";
+    const response = await request(settings, `${base}/blobs/${id}?$format=text&api-version=7.1`, scope);
+    return (await response.text()).slice(0, MAX_BLOB);
+  };
+  const files: ChangedFile[] = [];
+  for (const e of entries.slice(0, MAX_FILES)) {
+    const path = String(e.item.path);
+    if (!TEXT_FILE.test(path)) {
+      files.push({ path, added: [] });
+      continue;
+    }
+    const [now, before] = await Promise.all([blob(e.item.objectId), blob(e.item.originalObjectId)]);
+    const known = new Set(before.split(/\r?\n/).map((l) => l.trim()));
+    files.push({
+      path,
+      added: now.split(/\r?\n/).filter((l) => l.trim() && !known.has(l.trim())).slice(0, 2000),
+    });
+  }
+  return { files, truncated: entries.length > MAX_FILES };
+}
+
+/** Markdown-Dateien aus den Repositories, als Dokumente für die Knowledge Base. */
+export async function readRepositoryDocuments(
+  settings: AzureSettings,
+  repositories: { id: string; name: string; defaultBranch?: string }[],
+  limit = 60,
+): Promise<RepoDocument[]> {
+  const out: RepoDocument[] = [];
+  for (const r of repositories) {
+    if (!r.defaultBranch) continue;
+    const list = await call(settings, `git/repositories/${r.id}/items?scopePath=/&recursionLevel=Full&api-version=7.1`, "Code (Read)");
+    for (const item of (list.value ?? []) as any[]) {
+      if (out.length >= limit) return out;
+      if (item.isFolder || !/\.md$/i.test(item.path) || /node_modules/.test(item.path)) continue;
+      const response = await request(settings, `git/repositories/${r.id}/blobs/${item.objectId}?$format=text&api-version=7.1`, "Code (Read)");
+      const text = (await response.text()).slice(0, MAX_BLOB);
+      if (text.trim())
+        out.push({
+          path: item.path,
+          repository: r.name,
+          url: `${webBase(settings)}/_git/${encodeURIComponent(r.name)}?path=${encodeURIComponent(item.path)}`,
+          text,
+        });
+    }
+  }
+  return out;
 }
