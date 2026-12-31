@@ -277,6 +277,13 @@ h1 small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
 .why{font-weight:650;color:var(--blue-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .why:hover{color:var(--blue)}
 .pop .bl{color:var(--ink-3);font-weight:600;margin:0 0 1px}
+/* Triage (intern: filter): links das Monitoring, rechts die Einordnung */
+.pop.wd{width:700px;max-height:calc(100vh - 24px);overflow:auto}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px 28px;margin:14px 0}
+.fl h3{margin:0 0 8px;font-size:16px;font-weight:680;color:var(--steel-t)}.fl dl{margin:0}
+.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:6px 0;border-top:1px solid #E1E7ED}
+.fl li>:nth-child(even){text-align:right}
+.fl b{font-weight:650}.fl small{font-size:14px;color:var(--ink-3)}.fl .du{color:var(--ink);font-weight:650}
 
 /* Brain: der Graph der Knowledge Base. Klick auf Punkt oder Bereich, rechts stehen die Details. */
 .rb{border:0;padding:0;text-align:right}
@@ -410,8 +417,11 @@ const ROLE=['Product Owner','Entwicklung','Architektur','Security Champion','PSI
 const BK={
   tools:{c:'steel',t:'Werkzeuge',s:'Womit arbeitet ihr?',m:'Dein Team arbeitet. Das Tool hört mit.',v:`<ul class="rows">${[['git','Git, Pull Requests'],['board','Azure DevOps, Jira'],['cb','codebeamer'],['scan','Scanner, Meldungen']].map(([k,n])=>`<li data-r="${k}">${n}</li>`).join('')}</ul>`,
     i:'Dein Team arbeitet weiter wie bisher. Das Tool hört nur mit.',d:[['Eure Werkzeuge','Git, Azure DevOps, Jira, codebeamer. Zum Anbinden genügt ein Link.'],['Unser Werkzeugkasten','SBOM, Schwachstellen, Secrets, Fuzzing. Fertig eingerichtet, ihr schaltet nur ein.'],['Rückweg','Kommentare und Aufgaben landen dort, wo ihr arbeitet.']],f:'Zurück schreibt das Tool erst, wenn jemand zugestimmt hat.'},
-  filter:{c:'steel',t:'Filter',s:'Ist das wichtig?',m:'214 Signale in zwei Wochen, 4 kamen durch.',v:'<canvas style="height:92px;width:calc(100% + 36px);margin:0 -18px" aria-hidden="true"></canvas>',
-    i:'Die erste Prüfung, ganz ohne KI. Was nichts bedeutet, endet hier.',d:[['Bleibt hier','Tippfehler, Formatierung, Kommentare'],['Kommt durch','Neue Schnittstellen, neue Abhängigkeiten, neue Vorgaben'],['Eilweg','Aktiv ausgenutzte Schwachstellen gehen sofort ans PSIRT']],f:'Auch Termine sind Signale: Ein Nachweis läuft ab, der Support endet.'},
+  filter:{c:'steel',t:'Triage',s:'Ist das wichtig?',m:'214 Signale in zwei Wochen, 4 kamen durch.',v:'<canvas style="height:92px;width:calc(100% + 36px);margin:0 -18px" aria-hidden="true"></canvas>',
+    i:'Beobachtet rund um die Uhr und ordnet ein, wie dringend etwas ist. Feste Regeln, keine KI.',
+    w:`<div class="fl"><section><h3>1. Monitoring: Was ist passiert?</h3><ul>${[['Vorgaben','Normen, Richtlinien, Library-Stand',2,1],['Planung','Epics, Stories, Anforderungen',31,0],['Architektur','Diagramme, Schnittstellen',3,0],['Code und Build','Pull Requests, Abhängigkeiten, SBOM',162,1],['Schwachstellen','CVEs, Meldungen von außen',12,1],['Termine','Nachweis läuft ab, Support endet',4,1]].map(([t,x,n,d])=>`<li><b>${t}</b><span>${n}</span><small>${x}</small><small class="${d?'du':''}">${d?d+' kam durch':'keins kam durch'}</small></li>`).join('')}</ul><p>Aus jedem Signal wird ein Event mit Nummer, Quelle und Zeit. Nichts zählt doppelt.</p></section>
+      <section><h3>2. Einordnung: Wohin damit?</h3><dl><div><dt>Endet hier</dt><dd>Rauschen: Tippfehler, Formatierung, Kommentare. Kein Ticket, keine Nachricht.</dd></div><div><dt>Weiter zur Bewertungs-Engine</dt><dd>Es berührt eine Schnittstelle, eine Abhängigkeit, eine Vorgabe oder einen Nachweis.</dd></div><div><dt>Eilweg zum PSIRT</dt><dd>Eine Schwachstelle wird aktiv ausgenutzt. Die Frist läuft sofort, die Engine prüft parallel.</dd></div></dl></section></div>`,
+    f:'Die Triage fragt nur, ob es wichtig ist. Was betroffen ist, klärt die Engine. Zahlen: Beispiel, zwei Wochen.'},
   engine:{c:'vio',t:'Bewertungs-Engine',s:'Was ist betroffen?',m:'Wartet auf das nächste Signal.',v:'<div class="mt" role="img" aria-label="Vier Stufen"><i></i><i></i><i></i><i></i></div>',
     i:'Feste Regeln, keine KI. Auf jede Änderung gibt es drei mögliche Antworten.',d:[['Betroffen','Ein Glied ist gebrochen oder muss geprüft werden.'],['Unberührt','Die Kette hält. Das gibt es nur mit Beleg.'],['Nicht entscheidbar','Ein Glied fehlt. Ein Mensch klärt es.']],f:'Die vier Balken zeigen, wie ernst es ist: Rauschen, lokal, fachlich, Annahme gebrochen.'},
   you:{c:'blue',t:'Du und dein Team',s:'Was ist zu entscheiden?',m:'Gerade nichts zu tun.',v:`<div class="ppl">${ROLE.map(()=>PERSON).join('')}</div>`,x:'<div class="ask"></div>',
@@ -530,7 +540,7 @@ const api=id=>{
 const SC={
   async pr(R){
     R.status('Ein Pull Request kommt herein.','ink');R.row('git');R.say('tools','PR #490 bringt einen MQTT-Client mit.');await R.work('tools','ink',900);await R.gate();
-    await R.line('l1','ink');R.status('Der Filter fragt: Ist das wichtig?','ink');await R.work('filter','ink',700,()=>sv.pass(COL.ink,true));R.say('filter','Neue Verbindung nach außen. Das kommt durch.');await R.gate();
+    await R.line('l1','ink');R.status('Die Triage fragt: Ist das wichtig?','ink');await R.work('filter','ink',700,()=>sv.pass(COL.ink,true));R.say('filter','Neue Verbindung nach außen. Das kommt durch.');await R.gate();
     await R.line('l2','ink');R.status('Die Engine prüft jede Regel.','ink');await R.work('engine','ink',300,()=>R.meter(3,'red'));glow('engine','red');light('engine','red');R.say('engine','Stufe 3: Eine Annahme stimmt nicht mehr.');R.status('Eine Annahme ist gebrochen.','red');await R.gate();
     await R.line('k','red');R.status('Das Brain sucht den Grund.','red');await R.work('kb','red',300,()=>R.think('pr','red'));R.say('kb','Am 14.09. hieß die Antwort „keine Fernschnittstelle“. Darauf beruht SL-C 1.');R.src(['Antwort vom 14.09.','SPDLC-Checkliste']);await R.line('k','red',{rev:1,ghost:1});await R.gate();
     await R.line('l4','red');R.status('Du bist dran. Eine Entscheidung ist offen.','blue');
@@ -540,7 +550,7 @@ const SC={
     R.row('board','ok');R.row('cb','ok');await R.close('Für dich erledigt. Den Rest prüft das Team.','Geklärt. Alle Regeln passen wieder.')},
   async lib(R){
     R.status('Die Library hat einen neuen Stand.','ink');$('.shelf',board).classList.add('neu');R.say('lib','Stand 1.3 verlangt für die Diagnose zwei Faktoren.');await R.work('lib','ink',1000);await R.gate();
-    await R.line('ln','ink');R.status('Der Filter vergleicht alt und neu.','ink');await R.work('filter','ink',700,()=>sv.pass(COL.ink,true));R.say('filter','Ein geänderter Baustein betrifft Sensor X.');await R.gate();
+    await R.line('ln','ink');R.status('Die Triage vergleicht alt und neu.','ink');await R.work('filter','ink',700,()=>sv.pass(COL.ink,true));R.say('filter','Ein geänderter Baustein betrifft Sensor X.');await R.gate();
     await R.line('l2','ink');R.status('Die Engine prüft jede Regel.','ink');await R.work('engine','ink',300,()=>R.meter(2,'amber'));glow('engine','amber');light('engine','amber');R.say('engine','Stufe 2: Eine Vorgabe ist strenger geworden.');await R.gate();
     await R.line('k','amber');R.status('Das Brain sucht die Stelle.','amber');await R.work('kb','amber',300,()=>R.think('lib','amber'));R.say('kb','Die Diagnose-Schnittstelle von Sensor X hat bisher nur ein Passwort.');R.src(['REQ-ACC-001','Architektur']);await R.line('k','amber',{rev:1,ghost:1});await R.gate();
     await R.line('l4','amber');R.status('Du bist dran. Es eilt nicht.','blue');
@@ -561,7 +571,7 @@ const SC={
     await R.close(i?'Der Kreis ist geschlossen. Nichts offen.':'Frühwarnung ist raus. Nächste Frist: 72 Stunden.',i?'Geklärt. Keine Meldung nötig.':'Gemeldet. Die Korrektur wird verfolgt.',i?'green':'amber')},
   async noise(R){
     R.status('Eine kleine Änderung kommt herein.','ink');R.row('git');R.say('tools','Jemand korrigiert einen Tippfehler im Handbuch.');await R.work('tools','ink',900);await R.gate();
-    await R.line('l1','ink');R.status('Der Filter fragt: Ist das wichtig?','ink');await R.work('filter','ink',900,()=>sv.pass(COL.ink,false));R.say('filter','Nur Rauschen. Endet hier.');
+    await R.line('l1','ink');R.status('Die Triage fragt: Ist das wichtig?','ink');await R.work('filter','ink',900,()=>sv.pass(COL.ink,false));R.say('filter','Nur Rauschen. Endet hier.');
     await R.sleep(500);wire('l1','ink',0);L.l1.g.classList.remove('lit');NoE.l1.classList.remove('lit');LbE.l1.classList.remove('lit');['tools','filter'].forEach(b=>{Bx[b].classList.remove('on');Hl[b].classList.remove('on')});$('[data-r=git]',board).className='';amb.classList.remove('on');
     R.status('Aussortiert. Niemand wurde gestört.','green')}};
 let cur='pr';
@@ -570,7 +580,7 @@ function play(k){cur=k;const id=++run;pop.matches(':popover-open')&&pop.hidePopo
 /* Aufklappen: was in einem Block passiert */
 function info(b,at=Bx[b]){
   const o=BK[b],r=at.getBoundingClientRect();
-  pop.innerHTML=`<p class="bl">${o.t}</p><h2>${o.s}</h2><p>${o.i}</p><dl>${o.d.map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>${o.f?`<p class="ft">${o.f}</p>`:''}`;pop.setAttribute('aria-label',o.t);
+  pop.innerHTML=`<p class="bl">${o.t}</p><h2>${o.s}</h2><p>${o.i}</p>${o.w||`<dl>${o.d.map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>`}${o.f?`<p class="ft">${o.f}</p>`:''}`;pop.setAttribute('aria-label',o.t);pop.classList.toggle('wd',!!o.w);
   pop.showPopover();const w=pop.offsetWidth,h=pop.offsetHeight,x=r.right+12+w<innerWidth?r.right+12:r.left-12-w>0?r.left-12-w:Math.max(12,(innerWidth-w)/2);
   pop.style.left=x+'px';pop.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top))+'px';
 }
