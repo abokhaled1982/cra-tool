@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPDLC Checklist – erweitert um CRA-Lücken</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.6;color:#1a1a1a;background:#fff;margin:0;padding:2rem}
+    h1{margin:0 0 .25rem;font-size:1.6rem}
+    h2{margin:2rem 0 .75rem;padding-bottom:.4rem;border-bottom:2px solid #0078d4;font-size:1.2rem;color:#0078d4}
+    .subtitle{color:#555;margin:0 0 1.5rem;font-size:.9rem}
+    .meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.5rem;font-size:.9rem}
+    .meta span{color:#555}
+    .meta strong{color:#1a1a1a}
+    .progress-bar{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem;font-size:.85rem}
+    .progress-bar span{padding:.3rem .7rem;border-radius:4px;font-weight:600}
+    .pg-done{background:#dff6dd;color:#107c10}
+    .pg-partial{background:#fff4ce;color:#797500}
+    .pg-remaining{background:#d0e7ff;color:#0050a0}
+    .pg-must{background:#fde7e9;color:#a4262c}
+    .item{border:1px solid #e1e4e8;border-radius:6px;padding:1rem;margin-bottom:.75rem;page-break-inside:avoid}
+    .item-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap}
+    .item-title{font-weight:600;font-size:.95rem}
+    .badge{display:inline-block;padding:.15rem .5rem;border-radius:3px;font-size:.75rem;font-weight:600;white-space:nowrap}
+    .badge-must{background:#fde7e9;color:#a4262c}
+    .badge-cond{background:#ededed;color:#606060}
+    .description{color:#444;font-size:.85rem;margin-bottom:.5rem}
+    .doc-link{font-size:.85rem;margin-bottom:.5rem}
+    .doc-link a{color:#0078d4;text-decoration:none}
+    .doc-link a:hover{text-decoration:underline}
+    .fields-table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.85rem}
+    .fields-table td{padding:.3rem .5rem;border:1px solid #e1e4e8;vertical-align:top}
+    .field-label{font-weight:600;width:30%;background:#f6f8fa;white-space:nowrap}
+    .field-value{width:70%}
+    .notes{background:#f6f8fa;border-radius:4px;padding:.5rem .75rem;font-size:.85rem;color:#444;margin:.5rem 0;white-space:pre-wrap}
+    .notes-label{font-weight:600;font-size:.8rem;color:#555;margin-bottom:.2rem}
+    .people-table,.cg-table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.85rem}
+    .people-table th,.people-table td,.cg-table th,.cg-table td{padding:.3rem .5rem;border:1px solid #e1e4e8;text-align:left}
+    .people-table th,.cg-table th{background:#f6f8fa;font-weight:600}
+    .cg-strikeout td{text-decoration:line-through;color:#999}
+    .cg-link{color:#0078d4;text-decoration:none}
+    .cg-link:hover{text-decoration:underline}
+    .section-label{font-weight:600;font-size:.8rem;color:#555;margin:.5rem 0 .2rem}
+    footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #e1e4e8;font-size:.8rem;color:#888;text-align:center}
+    .print-hint{background:#fff8e1;border:1px solid #ffe082;border-radius:4px;padding:.6rem 1rem;font-size:.85rem;color:#555;margin-bottom:1.5rem}
+    .print-hint strong{color:#333}
+    @media print{
+      body{padding:.5in}
+      h2{break-before:page;page-break-before:always}
+      h2:first-of-type{break-before:auto;page-break-before:auto}
+      .item{break-inside:avoid;page-break-inside:avoid}
+      .print-hint{display:none}
+    }
+
+    .badge-new{background:#107c10;color:#fff}
+    .item-new{border-left:4px solid #107c10;background:#f7fcf7}
+    .ext{border-top:1px dashed #c8c8c8;margin-top:.5rem;padding-top:.4rem;font-size:.82rem}
+    .ext td{padding:.2rem .5rem;border:1px solid #e1e4e8;vertical-align:top}
+    .ext .field-label{width:26%}
+    .legend{background:#f0f7ff;border:1px solid #c7e0f4;border-radius:4px;padding:.75rem 1rem;font-size:.85rem;margin-bottom:1.5rem}
+    .legend h3{margin:.2rem 0 .4rem;font-size:1rem}
+    .gap-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0}
+    .gap-table th,.gap-table td{border:1px solid #e1e4e8;padding:.3rem .5rem;text-align:left;vertical-align:top}
+    .gap-table th{background:#f6f8fa}
+</style>
+</head>
+<body>
+
+  <h1>SPDLC Checklist</h1>
+  <p class="subtitle">Secure Product Development Lifecycle Checklist – <strong>erweitert um die fehlenden CRA-Punkte (Konzeptentwurf)</strong></p>
+
+  <div class="meta">
+    <span><strong>Exported on:</strong> 2026-12-28</span>
+    <span><strong>Responsible:</strong> — <em>(→ NEU: Verantwortliche benennen)</em></span>
+    <span><strong>Device Class:</strong> — <em>(→ NEU: CRA-Produktklasse bestimmen)</em></span>
+    <span><strong>Ziel-SL-C:</strong> — <em>(→ NEU: festlegen und begründen)</em></span>
+    <span><strong>Konformitätsverfahren:</strong> —</span>
+    <span><strong>Support-Ende:</strong> —</span>
+    <span><strong>Platform product:</strong> No</span>
+    
+  </div>
+
+  <div class="progress-bar">
+    <span class="pg-done">Completed: 0/69 (0%)</span>
+    <span class="pg-partial">Partial: 0</span>
+    <span class="pg-remaining">Not Started: 69</span>
+    <span class="pg-done">Original: 44</span>
+    <span class="badge-new" style="padding:.3rem .7rem;border-radius:4px;font-weight:600">NEU: 25</span>
+    <span class="pg-must">MUST remaining: 62</span>
+  </div>
+
+<div class="legend"><h3>Was in dieser Fassung ergänzt wurde</h3><p>Die Originalpunkte (44 bewertete + 1 N/A) sind <strong>wörtlich unverändert</strong>. Ergänzt wurden:</p><ul><li>bei jedem Originalpunkt ein <strong>CRA-/Norm-Bezug</strong> und der <strong>erwartete Nachweis</strong> (gestrichelter Bereich),</li><li><strong>25 neue Punkte</strong> (grün, Badge <span class="badge badge-new">NEU</span>) mit CRA-Bezug, Nachweis, geplanter Automatisierung und Rolle,</li><li>Kopffelder für Ziel-SL-C, Konformitätsverfahren und Support-Ende.</li></ul><table class="gap-table"><thead><tr><th>Geschlossene Lücke</th><th>Grundlage</th><th>Phase</th></tr></thead><tbody><tr><td>Responsible Disclosure Policy, Kontaktstelle, Advisories</td><td>Anhang I Teil II Nr. 4–6</td><td>Operation/Maintenance</td></tr><tr><td>Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle (24 h / 72 h)</td><td>Art. 14</td><td>Operation/Maintenance</td></tr><tr><td>CRA-Produktklasse, Konformitätsverfahren, Zertifizierung</td><td>Art. 7, 8, 32</td><td>Requirements</td></tr><tr><td>Festlegung der Sicherheitsstufe, an der die SL-C-Bedingungen hängen</td><td>IEC 62443 / SPDLC</td><td>Requirements</td></tr><tr><td>Eigener Anspruch: Normen wählen, Anhang I abbilden</td><td>Art. 27, Anhang I</td><td>Requirements</td></tr><tr><td>Annahmen und Verantwortliche</td><td>Art. 13</td><td>Requirements</td></tr><tr><td>Anhang I Teil I vollständig im Design, Secure by Default, Update-Mechanismus</td><td>Anhang I Teil I</td><td>Design</td></tr><tr><td>Traceability-Prüfung Anforderung → Nachweis</td><td>Anhang VII Nr. 6</td><td>Verification</td></tr><tr><td>Release-Gate, technische Dokumentation, Konformitätserklärung, CE, Nutzerinformation</td><td>Art. 28, 30, 31; Anhang I, II, V, VII</td><td>Release</td></tr><tr><td>Kostenlose Updates, Meldung an Maintainer, Änderungsbewertung, Support-Ende</td><td>Art. 3, 13; Anhang I Teil II</td><td>Operation/Maintenance</td></tr></tbody></table><p><strong>Hinweis:</strong> Konzeptentwurf. Die Zuordnungen zu CRA-Artikeln und Normklauseln sind Vorschläge und müssen vom Security-Team bzw. der Rechtsabteilung bestätigt werden. „Automatisierung (Konzept)“ beschreibt die geplante CRA-Schicht, nichts davon ist gebaut.</p></div>
+  <p class="print-hint"><strong>To save as PDF:</strong> In the print dialog, uncheck <strong>Headers and footers</strong> to hide the file path and URL.</p>
+
+  <h2>Trainings</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Complete the secure product development trainings</span></div>
+  <div class="description">Please ensure that everyone involved in the development of the product has completed the mandatory secure product development trainings.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/training/mandatory/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/training/mandatory/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SM-4 (Security Expertise)</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Teilnahmenachweise je Person</td></tr></table>
+</div>
+<h2>Requirements</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Determine if the products are affected by the CRA</span></div>
+  <div class="description">Determine whether the products falls within the scope of the Cyber Resilience Act (CRA). YES, if the product is a software or has any communication interface (not just high/low or analog).</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 2, Art. 3 Nr. 1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Begründete Einstufung mit Annahmen</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Document the intended purpose and foreseeable risk</span></div>
+  <div class="description">Document the product's intended purpose, including the environment in which the product is intended to be used, and identify known and foreseeable risks related to the intended use, to reasonably foreseeable use and to reasonably foreseeable misuse.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 2–3; Anhang VII Nr. 1 und 3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Dokument mit Version; Annahmen zur Einsatzumgebung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Contact your security champion</span></div>
+  <div class="description">Contact the security champion responsible for your project area to discuss communication channels, tasks and next steps.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/support/security-champions/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/support/security-champions/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>Intern (SPDLC)</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Benannter Security Champion im Kopf der Checkliste</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Initial security risk assessment</span></div>
+  <div class="description">Conduct an initial security risk assessment for your product together with the Application Security team.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/requirements/ira/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/requirements/ira/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 2–3; Anhang VII Nr. 3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Risikobewertung mit Version und Freigabe</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Add the security items to the specification book</span></div>
+  <div class="description">After the initial security risk assessment, add the relevant security items to the specification book.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/requirements/generic_security_specs/#generate-and-adapt-the-specification-book" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/requirements/generic_security_specs/#generate-and-adapt-the-specification-book</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil I</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Anforderungen im Lastenheft, verknüpft mit Risiken</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Define support period</span></div>
+  <div class="description">Define the length of the support period for the product and document it in the specification book.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/requirements/support-period/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/requirements/support-period/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 8; Anhang VII Nr. 4</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Festgelegter Zeitraum mit Begründung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#ededed;color:#606060">N/A</span> <span class="badge badge-cond">Platforms</span> <span class="item-title">Platforms only: Provide platform component SBOM</span></div>
+  <div class="description">Provide the Software Bill of Materials (SBOM) for the platform components.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>SBOM-Version</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">CRA-Produktklasse bestimmen</span></div>
+  <div class="description">Einstufen als Standardprodukt, wichtiges Produkt Klasse I/II oder kritisches Produkt. Füllt das heute leere Feld „Device Class“.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 7, Art. 8; Anhang III, IV</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Begründete Einstufung mit Annahmen und Freigabe</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI schlägt die Klasse aus Produktbeschreibung und Schnittstellen vor, mit Fundstelle in Anhang III/IV</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner, Security Champion</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Konformitätsbewertungsverfahren und Zertifizierungsbedarf festlegen</span></div>
+  <div class="description">Aus der Produktklasse folgt das Verfahren: interne Kontrolle (Modul A), EU-Baumusterprüfung (Modul B + C), umfassende Qualitätssicherung (Modul H) oder europäische Zertifizierung. Klären, ob eine benannte Stelle nötig ist.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 32</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Entscheidung mit Begründung</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Regel leitet das zulässige Verfahren aus der Klasse ab; KI erklärt die Optionen</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner, Security-Team</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Ziel-Sicherheitsstufe (SL-C) festlegen und begründen</span></div>
+  <div class="description">Viele Punkte dieser Checkliste hängen an „SL-C 2 &amp; higher“. Die Stufe selbst wird aber nirgends festgelegt. Festlegen, begründen und die tragenden Annahmen notieren.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>IEC 62443-3-3 / -4-2 (SL-Konzept); interner SPDLC</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Festgelegte Stufe mit Begründung und Annahmen</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI schlägt die Stufe aus Einsatzumgebung und Schnittstellen vor; Bewertungs-Engine prüft sie bei jeder Änderung neu</td></tr><tr><td class="field-label">Rolle</td><td>Security Champion</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Eigenen Anspruch definieren: Normen wählen und CRA-Anforderungen abbilden</span></div>
+  <div class="description">Gesetze sind keine Anforderungen. Festlegen, welche Normen gelten (z. B. IEC 62443-4-1/-4-2, ISO 21434, harmonisierte Normen), Kundenanforderungen einbeziehen und jede Anforderung aus Anhang I einer Produktanforderung oder einem begründeten Ausschluss zuordnen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 27; Anhang I; Anhang VII Nr. 5</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Zuordnungstabelle Anhang I → Produktanforderung / Normklausel</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI ordnet Normklauseln den CRA-Anforderungen zu und erzeugt Entwürfe für Produktanforderungen</td></tr><tr><td class="field-label">Rolle</td><td>Security-Team, Requirements Engineer</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Annahmen dokumentieren</span></div>
+  <div class="description">Alle Annahmen festhalten, auf denen Einstufung und Ausschlüsse beruhen, z. B. „nur lokale Schnittstelle“ oder „Betrieb in geschütztem Netzsegment“.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 13 Abs. 3; Anhang VII Nr. 3</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Annahmenliste mit Verknüpfung zu den betroffenen Punkten</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI extrahiert Annahmen aus Dokumenten; die Bewertungs-Engine überwacht sie bei jeder Änderung</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner, Architekt</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Verantwortliche benennen</span></div>
+  <div class="description">Das Feld „Responsible“ ist leer. Verantwortliche für Produkt, Security und Schwachstellenbearbeitung (PSIRT) benennen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 13 (Herstellerpflichten)</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Namen und Vertretung im Kopf der Checkliste</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Erinnerung, solange das Feld leer ist</td></tr><tr><td class="field-label">Rolle</td><td>Management</td></tr></table>
+</div>
+<h2>Design</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Document the product and security architecture</span></div>
+  <div class="description">Document the product and security architecture, including the overall design, components, and their interactions.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang VII Nr. 2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Architekturmodell oder -dokument mit Version</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher</span> <span class="item-title">Threat modelling</span></div>
+  <div class="description">Conduct threat modellings with the Application Security team to identify security gaps or vulnerabilities in your design and/or implementation.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/design/threat-modeling/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/design/threat-modeling/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 2; IEC 62443-4-1 SR-2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Threat Model mit Version</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Document (hardware) design and design decisions</span></div>
+  <div class="description">Apply the secure design principles. Create comprehensive documentation of the security design and the rationale for security-related design decisions.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/design/design-principles/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/design/design-principles/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil I Nr. 2 (j, k); IEC 62443-4-1 SD</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Designentscheidungen mit Begründung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Stacks from an external manufacturer (with a contract between Balluff and the manufacturer)</span></div>
+  <div class="description">If your product incorporates software stacks, SDKs, or components from external manufacturers, verify their CRA compliance status and request documentation about their security practices.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 5</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Erklärungen/Nachweise der Lieferanten</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Select programming language, frameworks and third-party/ foss components</span></div>
+  <div class="description">Select the programming language(s), frameworks and third-party/ FOSS components to be used, taking their security, maintenance status and license into account.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 5</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Auswahlentscheidung mit Kriterien</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Security requirements review</span></div>
+  <div class="description">Review and validate all defined security requirements to ensure they are complete and testable.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/requirements/review/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/requirements/review/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SR-5</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Review-Protokoll</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Secure design review</span></div>
+  <div class="description">Conduct a security review of the product design to ensure compliance with security requirements and the secure design principles.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/design/secure-design-review/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/design/secure-design-review/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SD</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Review-Protokoll</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Anforderungen auf Architektur-Elemente abbilden</span></div>
+  <div class="description">Jede Sicherheitsanforderung mit den Komponenten, Schnittstellen und Datenflüssen verknüpfen, die sie umsetzen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang VII Nr. 2</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Verknüpfungen Anforderung ↔ Architektur-Element</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Architektur wird eingelesen; Regeln und KI schlagen Zuordnungen anhand der Eigenschaften vor</td></tr><tr><td class="field-label">Rolle</td><td>Architekt</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Alle Punkte aus Anhang I Teil I im Design adressieren</span></div>
+  <div class="description">Für jeden Punkt a–m (z. B. Zugriffsschutz, Vertraulichkeit, Integrität, Datenminimierung, Verfügbarkeit, Angriffsfläche, Protokollierung sicherheitsrelevanter Ereignisse, sichere Löschung von Daten) festhalten, wie er umgesetzt ist oder warum er nicht zutrifft.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil I Nr. 2 (a–m)</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Tabelle je Punkt: Umsetzung oder begründeter Ausschluss</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI erstellt den Entwurf aus Architektur und Anforderungen; Lücken werden markiert</td></tr><tr><td class="field-label">Rolle</td><td>Architekt, Security Champion</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Sichere Standardkonfiguration und Rücksetzung vorsehen</span></div>
+  <div class="description">Auslieferung mit sicherer Standardkonfiguration (Secure by Default), inklusive Möglichkeit zur Rücksetzung in den Originalzustand.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil I Nr. 2 (b)</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Konfigurationsbeschreibung und Test</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Repository-Analyse meldet unsichere Standardwerte (z. B. Standardpasswörter, offene Ports)</td></tr><tr><td class="field-label">Rolle</td><td>Architekt, Entwickler</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Update-Mechanismus entwerfen</span></div>
+  <div class="description">Sichere Verteilung von Sicherheitsupdates planen, automatische Updates standardmäßig aktiv mit Abschaltmöglichkeit, wo sinnvoll getrennt von Funktionsupdates.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil I Nr. 2 (c); Teil II Nr. 7–8</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Designbeschreibung des Update-Wegs</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI prüft das Design gegen die Anforderungen und meldet fehlende Aspekte</td></tr><tr><td class="field-label">Rolle</td><td>Architekt</td></tr></table>
+</div>
+<h2>Implementation</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Store the code in Azure DevOps repositories</span></div>
+  <div class="description">Migrate or ensure your product's source code is stored in Azure DevOps repositories.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SM-7</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Repository-Link</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Protect main branch and set up templates for code reviews during pull requests</span></div>
+  <div class="description">Protect the main branch with branch policies and set up pull request templates to support consistent code reviews.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SM-7, SI-1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Branch-Policy-Export</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Integrate Azure DevOps Build Pipeline</span></div>
+  <div class="description">Implement an Azure DevOps CI/CD pipeline to automate software builds and releases.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SM-7</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Pipeline-Definition</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Set up secret detection</span></div>
+  <div class="description">Set up automated secret detection to prevent credentials, keys and other secrets from being committed to the code repository.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SM-7, SM-8</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Pipeline-Schritt und letzter Lauf</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Follow coding guidelines</span></div>
+  <div class="description">Follow the available company coding guidelines and mark the ones you are not using by striking them or removing them. If no coding guidelines are available for the programming language you use, please notify the Application Security team.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/implementation/coding-guidelines/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/implementation/coding-guidelines/</a></div>
+
+
+    <div class="section-label">Coding Guidelines</div>
+    <table class="cg-table">
+      <thead><tr><th>Language</th><th>General</th><th>Secure</th></tr></thead>
+      <tbody>
+        <tr><td>C/C++</td><td><a class="cg-link" href="https://docs.balluff.tools/projects/prodsec/data/spdlc/coding-guidelines/Coding_Guidelines_C_CPP.2019-01-30.898304.ISO.131.pdf" target="_blank" rel="noreferrer">C/C++ Coding Guidelines</a></td><td><a class="cg-link" href="https://www.sei.cmu.edu/forms/secure-coding-form/" target="_blank" rel="noreferrer">SEI CERT C Coding Standard</a>, <a class="cg-link" href="https://www.sei.cmu.edu/forms/secure-coding-cpp-form/" target="_blank" rel="noreferrer">SEI CERT C++ Coding Standard</a></td></tr>
+        <tr><td>Java</td><td><a class="cg-link" href="https://docs.balluff.tools/projects/prodsec/data/spdlc/coding-guidelines/java_coding_style_guide.pdf" target="_blank" rel="noreferrer">Java Coding Guidelines</a></td><td></td></tr>
+      </tbody>
+    </table>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SI-2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Gewählte Richtlinien je Sprache</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Check existing code for compliance with the security coding guidelines</span></div>
+  <div class="description">Perform a review of your existing codebase to identify deviations from the security coding guidelines through manual code reviews or automated static analysis tools.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/static_code_analysis/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/static_code_analysis/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SI-1, SI-2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Analysebericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Mirror/fork any third-party components</span></div>
+  <div class="description">Create mirrors of all third-party open-source components from external GitHub repositories into the company's GitHub account.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 5</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Liste der Spiegel-Repositories</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Create security relevant parts of user and technical documentation</span></div>
+  <div class="description">Write comprehensive user documentation and technical documentation including security configuration guides and incident response procedures.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/implementation/documentation/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/implementation/documentation/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang II, Anhang VII; IEC 62443-4-1 SG</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Dokumentversion</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Create test plans for verification</span></div>
+  <div class="description">Create test plans that define how the product's security requirements and features will be verified.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Testplan, verknüpft mit Anforderungen</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">SBOM generation and upload</span></div>
+  <div class="description">Implement automated systems to generate and maintain Software Bill of Materials (SBOM) throughout the development process.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/implementation/third_party_components/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/implementation/third_party_components/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>SBOM je Build</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Configure Dependency-Track for your project</span></div>
+  <div class="description">Configure your project in Dependency-Track by setting up alert notifications and assigning responsible persons for vulnerability triaging.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/tools/dependency-track/notifications/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/tools/dependency-track/notifications/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 1–2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Projekt- und Benachrichtigungskonfiguration</td></tr></table>
+</div>
+<h2>Verification</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Static code analysis</span></div>
+  <div class="description">Use at least one static code analysis tool to regularly analyze your code for potential programming errors and security issues.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/static_code_analysis/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/static_code_analysis/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>SAST-Bericht je Build</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Code reviews</span></div>
+  <div class="description">Establish systematic security-focused code review processes to ensure secure coding practices and identify potential security issues.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/code-reviews/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/code-reviews/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SI-1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Abgeschlossene Pull Requests mit Review</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Basic security features testing</span></div>
+  <div class="description">Test the functionality of all security features of the product using unit, integration and system tests. Ensure that you reach an appropriate test coverage.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/security-requirements/basic_security_features_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/security-requirements/basic_security_features_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV-1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Testbericht und Abdeckung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher and platforms</span> <span class="item-title">Abuse case testing</span></div>
+  <div class="description">Develop and implement testing scenarios that simulate malicious use cases and potential abuse of the product functionality.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher and all platforms</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/abuse_case_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/abuse_case_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Testbericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Security requirements testing</span></div>
+  <div class="description">Implement comprehensive testing to verify that all defined security requirements are properly implemented and functioning as specified.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/security-requirements/security_requirements_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/security-requirements/security_requirements_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang VII Nr. 6; IEC 62443-4-1 SVV-1</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Testbericht je Anforderung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher</span> <span class="item-title">Threat mitigation testing</span></div>
+  <div class="description">Establish testing procedures to verify that identified threats are properly mitigated by implemented security controls.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/threat_mitigation_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/threat_mitigation_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Testbericht je Bedrohung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Software composition analysis</span></div>
+  <div class="description">Implement tools and processes to analyze third-party components for known vulnerabilities and license compliance issues. In most projects, this is already covered by using Dependency-Track.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/software_composition_analysis/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/software_composition_analysis/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil I Nr. 2 (a), Teil II Nr. 1; IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>SCA-Bericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher</span> <span class="item-title">Fuzz testing</span></div>
+  <div class="description">Implement fuzzing tools and processes to identify security vulnerabilities through automated input generation and testing.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/fuzz_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/fuzz_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Fuzzing-Bericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Malware scan</span></div>
+  <div class="description">Establish automated malware scanning capabilities to detect malicious code in the development environment and final product.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/release/malware_scanner/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/release/malware_scanner/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>Intern (SPDLC); IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Scanbericht des Release-Artefakts</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher</span> <span class="item-title">Known vulnerability scanning</span></div>
+  <div class="description">Implement vulnerability scanning tools to identify known security vulnerabilities in the product and its components.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/known_vulnerability_scanning/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/known_vulnerability_scanning/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil I Nr. 2 (a); IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Scanbericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 2 &amp; higher</span> <span class="item-title">Dynamic application security testing</span></div>
+  <div class="description">Implement DAST tools and processes to test the running application for security vulnerabilities during runtime.</div>
+  <div class="description">Relevant for: Security level (SL-C) 2 and higher</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/dynamic_application_security_testing_%28dast%29/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/vulnerability-testing/dynamic_application_security_testing_%28dast%29/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>DAST-Bericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-cond">SL-C 3</span> <span class="item-title">Penetration test</span></div>
+  <div class="description">Conduct professional penetration testing to identify security vulnerabilities through simulated attacks by security experts.</div>
+  <div class="description">Relevant for: Security level (SL-C) 3</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/verification/penetration_testing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/verification/penetration_testing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>IEC 62443-4-1 SVV-4</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Pentest-Bericht</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">User documentation review</span></div>
+  <div class="description">Conduct a review to check the user documentation for the security relevant sections.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang II</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Review-Protokoll</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Technical documentation review</span></div>
+  <div class="description">Conduct a review to check the technical documentation for the security relevant sections.</div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang VII</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Review-Protokoll</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Traceability prüfen: jede Anforderung hat einen Nachweis</span></div>
+  <div class="description">Prüfen, dass jede geltende Sicherheitsanforderung mit Test, Review oder Scan der aktuellen Version belegt ist und jedes N/A begründet ist.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang VII Nr. 6</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Traceability-Bericht für die Version</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Läuft automatisch bei jedem Build; meldet fehlende und veraltete Nachweise</td></tr><tr><td class="field-label">Rolle</td><td>Team Lead</td></tr></table>
+</div>
+<h2>Release</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Save and upload SBOM of release version</span></div>
+  <div class="description">Generate, validate, and securely store the final Software Bill of Materials for the release version of the product.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/release/publish_sbom/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/release/publish_sbom/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 1; Anhang VII Nr. 8</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Release-SBOM mit Prüfsumme</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Sign the code</span></div>
+  <div class="description">Implement code signing processes to ensure authenticity and integrity of the released software using digital signatures.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/release/code_signing/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/release/code_signing/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil I Nr. 2 (f), Teil II Nr. 7</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Signatur und Zertifikatskette</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Release-Gate: keine bekannten ausnutzbaren Schwachstellen</span></div>
+  <div class="description">Vor der Freigabe sicherstellen, dass keine bekannten ausnutzbaren Schwachstellen ausgeliefert werden. Offene Befunde mit VEX-Aussage begründen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil I Nr. 2 (a)</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Scan-Ergebnis und VEX-Dokument zur Release-Version</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Gate in der Pipeline; KI erstellt VEX-Entwürfe</td></tr><tr><td class="field-label">Rolle</td><td>Release-Verantwortlicher, Security-Team</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Technische Dokumentation zusammenstellen und aufbewahren</span></div>
+  <div class="description">Technische Dokumentation nach Anhang VII erstellen und 10 Jahre bzw. für den Support-Zeitraum aufbewahren, je nachdem, was länger ist.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 31, Art. 13 Abs. 13; Anhang VII</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Audit-Paket der Release-Version</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Audit-Paket wird aus der Nachweiskette erzeugt; Mensch prüft und gibt frei</td></tr><tr><td class="field-label">Rolle</td><td>Release-Verantwortlicher</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Konformitätsbewertung durchführen</span></div>
+  <div class="description">Das festgelegte Verfahren durchführen; bei Bedarf mit benannter Stelle.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 32</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Bewertungsergebnis bzw. Bescheinigung</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Vollständigkeitsprüfung der Unterlagen vor der Bewertung</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner, Security-Team</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">EU-Konformitätserklärung ausstellen und CE-Kennzeichnung anbringen</span></div>
+  <div class="description">EU-Konformitätserklärung erstellen und unterzeichnen; CE-Kennzeichnung anbringen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 28, Art. 30; Anhang V</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Unterzeichnete Erklärung</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Entwurf aus Datenmodell (Produkt, Version, angewandte Normen)</td></tr><tr><td class="field-label">Rolle</td><td>Geschäftsführung bzw. bevollmächtigte Person</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Nutzerinformationen nach Anhang II bereitstellen</span></div>
+  <div class="description">Unter anderem Kontaktstelle für Schwachstellenmeldungen, Fundort der RDP, Ende des Support-Zeitraums, Hinweise zu sicherer Inbetriebnahme, Updates und sicherer Außerbetriebnahme.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 13; Anhang II</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Veröffentlichte Nutzerinformation mit Version</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI prüft die Dokumentation gegen Anhang II und listet fehlende Angaben</td></tr><tr><td class="field-label">Rolle</td><td>Technische Redaktion</td></tr></table>
+</div>
+<h2>Operation/Maintenance</h2>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Regular risk assessments</span></div>
+  <div class="description">Establish a systematic approach for conducting periodic cybersecurity risk assessments throughout the product lifecycle.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/operation/regular_risk_assessments/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/operation/regular_risk_assessments/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Art. 13 Abs. 3; Anhang I Teil II Nr. 3</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Aktualisierte Risikobewertung</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Continuous monitoring for vulnerabilities</span></div>
+  <div class="description">Implement automated systems and processes for ongoing monitoring of security vulnerabilities affecting the product.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/operation/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/operation/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 1–2</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Monitoring-Konfiguration und Triage-Historie</td></tr></table>
+</div>
+<div class="item">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="item-title">Patch development</span></div>
+  <div class="description">Establish efficient processes for developing, testing, and deploying security patches and updates throughout the product support period.</div>
+  <div class="doc-link"><a href="https://docs.balluff.tools/projects/prodsec/spdlc/operation/provide_security_updates/" target="_blank" rel="noreferrer">https://docs.balluff.tools/projects/prodsec/spdlc/operation/provide_security_updates/</a></div>
+
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug (ergänzt)</td><td>CRA Anhang I Teil II Nr. 2, 7, 8; Art. 13 Abs. 8–9</td></tr><tr><td class="field-label">Erwarteter Nachweis (ergänzt)</td><td>Update-Historie je Version</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Responsible Disclosure Policy (CVD) veröffentlichen</span></div>
+  <div class="description">Regeln für die koordinierte Offenlegung festlegen und veröffentlichen: Wie wird gemeldet, wie gehen wir damit um, welche Selbstverpflichtung zu Bearbeitung und Updates gilt.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil II Nr. 5</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Veröffentlichte Policy mit Version</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Vorlage und Prüfung gegen die CRA-Anforderung</td></tr><tr><td class="field-label">Rolle</td><td>Security-Team / PSIRT</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Kontaktstelle für Schwachstellenmeldungen einrichten</span></div>
+  <div class="description">Erreichbare Kontaktadresse und Meldeweg einrichten, z. B. Formular, Postfach und security.txt.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil II Nr. 6</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Erreichbare Adresse, Testmeldung</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Eingehende Meldungen werden automatisch bestätigt und über die SBOM Produkten zugeordnet</td></tr><tr><td class="field-label">Rolle</td><td>PSIRT</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Meldeprozess nach Art. 14 einrichten</span></div>
+  <div class="description">Aktiv ausgenutzte Schwachstellen und schwere Vorfälle über die zentrale Meldeplattform an CSIRT bzw. ENISA melden: Frühwarnung binnen 24 Stunden, Meldung binnen 72 Stunden, Abschlussbericht (Schwachstelle: spätestens 14 Tage nach Verfügbarkeit einer Abhilfe; Vorfall: binnen eines Monats). Gilt seit 11.09.2026.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 14</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Meldeprozess, Zuständigkeiten, Protokoll jeder Meldung</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Fristen starten automatisch; KI erstellt Meldungsentwürfe; Mensch entscheidet und meldet</td></tr><tr><td class="field-label">Rolle</td><td>PSIRT</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Betroffene Nutzer informieren</span></div>
+  <div class="description">Nutzer über aktiv ausgenutzte Schwachstellen und schwere Vorfälle sowie über Abhilfemaßnahmen informieren.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 14 Abs. 8</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Versendete Information</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Entwurf aus Meldung, SBOM und betroffenen Versionen</td></tr><tr><td class="field-label">Rolle</td><td>PSIRT, Kommunikation</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Security Advisories veröffentlichen</span></div>
+  <div class="description">Informationen über behobene Schwachstellen veröffentlichen, z. B. als CSAF-Advisory mit VEX.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil II Nr. 4</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Veröffentlichtes Advisory</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI erstellt CSAF/VEX-Entwurf aus Befund und Fix</td></tr><tr><td class="field-label">Rolle</td><td>PSIRT</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Sicherheitsupdates kostenlos bereitstellen und verfügbar halten</span></div>
+  <div class="description">Sicherheitsupdates ohne Verzögerung und kostenlos verteilen, mit Hinweisen für Nutzer; jedes Update mindestens 10 Jahre bzw. für den restlichen Support-Zeitraum verfügbar halten.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Anhang I Teil II Nr. 8; Art. 13 Abs. 9</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Update-Archiv und Hinweise</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Zeitplan prüft Verfügbarkeit und Support-Ende</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Schwachstellen in Fremdkomponenten an Maintainer melden</span></div>
+  <div class="description">Wird eine Schwachstelle in einer eingebundenen Komponente gefunden, auch Open Source, dies dem Hersteller bzw. Maintainer melden.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 13 Abs. 6</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Meldung an den Maintainer</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>KI erkennt aus Befund und SBOM, dass die Ursache in einer Fremdkomponente liegt, und erstellt einen Entwurf</td></tr><tr><td class="field-label">Rolle</td><td>Entwickler, PSIRT</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Änderungen bewerten (Change Impact)</span></div>
+  <div class="description">Jede Änderung an Produkt, Anforderungen, Architektur, Normen oder Annahmen auf Auswirkungen prüfen, inklusive der Frage, ob eine wesentliche Änderung vorliegt.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 3 Nr. 30 (wesentliche Änderung); Art. 13 Abs. 3</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Bewertung je Änderung: betroffen / unberührt mit Beleg / nicht entscheidbar</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Bewertungs-Engine läuft bei jedem Auslöser; Grenzfälle gehen an einen Menschen</td></tr><tr><td class="field-label">Rolle</td><td>Security Champion</td></tr></table>
+</div>
+<div class="item item-new">
+  <div class="item-header"><span class="badge" style="background:#d0e7ff;color:#0050a0">Not Started</span> <span class="badge badge-must">MUST</span> <span class="badge badge-new">NEU</span> <span class="item-title">Support-Ende planen und kommunizieren</span></div>
+  <div class="description">Rechtzeitig vor Ende des Support-Zeitraums Nutzer informieren und die weitere Verfügbarkeit von Updates sicherstellen.</div>
+<table class="ext"><tr><td class="field-label">CRA-/Norm-Bezug</td><td>CRA Art. 13 Abs. 19; Anhang II</td></tr><tr><td class="field-label">Erwarteter Nachweis</td><td>Kommunikation an Nutzer</td></tr><tr><td class="field-label">Automatisierung (Konzept)</td><td>Zeitplan meldet das nahende Support-Ende</td></tr><tr><td class="field-label">Rolle</td><td>Product Owner</td></tr></table>
+</div>
+
+  <footer>
+    Exported on 2026-12-28<br>
+    Generated by "CRA" Azure DevOps extension<br>Erweitert um CRA-Lücken (Konzeptentwurf, siehe Grundidee.md)
+  </footer>
+</body>
+</html>
